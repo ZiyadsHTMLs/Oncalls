@@ -5,271 +5,183 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أداة الرد على خطابات الجهات الأمنية</title>
 <style>
-:root{color-scheme:light;--bg:#f4f6f8;--card:#fff;--tx:#1d2733;--mut:#5d6b7a;--bd:#d5dce3;--pri:#0f6b5c;--btn:#0f6b5c;--btn2:#0c5549;--warn-bg:#fff4e0;--warn-bd:#f0c36d;--warn-tx:#6b4500;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12171c;--card:#1b232b;--tx:#e8edf1;--mut:#9aa8b5;--bd:#31404d;--pri:#2aa58f;--btn:#1b7f6c;--btn2:#17695a;--warn-bg:#3a2e12;--warn-bd:#8a6a1f;--warn-tx:#f3d99b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#12171c;--card:#1b232b;--tx:#e8edf1;--mut:#9aa8b5;--bd:#31404d;--pri:#2aa58f;--btn:#1b7f6c;--btn2:#17695a;--warn-bg:#3a2e12;--warn-bd:#8a6a1f;--warn-tx:#f3d99b}
+:root{color-scheme:light dark;--bg:#f3f5f6;--card:#fff;--tx:#1b2530;--mut:#5b6875;--bd:#d3dbe1;--pri:#0f6b5c;--on:#fff;--soft:#e4f2ef;--warn-bg:#fff4e0;--warn-bd:#e9bb62;--warn-tx:#6b4500}
+@media (prefers-color-scheme:dark){:root{--bg:#11161b;--card:#1a222a;--tx:#e8edf1;--mut:#9aa8b5;--bd:#30404d;--pri:#35b39c;--on:#06201b;--soft:#173a34;--warn-bg:#3a2e12;--warn-bd:#8a6a1f;--warn-tx:#f3d99b}}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);direction:rtl}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7;direction:rtl;text-align:right}
-.wrap{max-width:760px;margin:0 auto;padding:20px 14px 40px}
-header{text-align:center;margin-bottom:16px}
-h1{font-size:1.5rem;margin:0 0 4px;color:var(--pri)}
-.sub{color:var(--mut);font-size:.85rem;direction:ltr}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:0 0 14px;min-width:0;display:block}
-fieldset.card legend{font-size:1rem;font-weight:700;padding:0 6px}
-.notes{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-tx)}
-.notes h2{margin:0 0 6px;font-size:1rem}
-.notes ul{margin:0;padding-inline-start:20px}
-label.f{display:block;font-size:.9rem;margin-bottom:4px;color:var(--mut)}
-input[type=text],textarea{direction:rtl;text-align:right}
-input[type=text]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.row{grid-template-columns:1fr}}
-.opt{display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer}
-.opt input{margin:.45em 0 0;accent-color:var(--pri);flex:none}
-.inline{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
-.sub-opts{margin:4px 0;margin-inline-start:22px;padding:8px 12px;border-inline-start:3px solid var(--pri);background:var(--bg);border-radius:6px;display:none;min-width:0;border-top:0;border-bottom:0;border-inline-end:0}
-.sub-opts.show{display:block}
-textarea{width:100%;min-height:230px;padding:12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;resize:vertical}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
-button{padding:10px 18px;border:0;border-radius:8px;background:var(--btn);color:#fff;font:inherit;font-weight:600;cursor:pointer}
-button:hover:not(:disabled){background:var(--btn2)}
-button:disabled{opacity:.45;cursor:not-allowed}
-button.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}
-button.sec:hover:not(:disabled){background:var(--bg)}
-.msg{font-size:.85rem;color:var(--pri)}
-.hint{font-size:.85rem;color:var(--mut);margin-top:8px}
-.confirm{margin-top:10px;padding:8px 10px;border:1px dashed var(--warn-bd);border-radius:8px}
-.box{display:none;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn-tx);font-size:.9rem}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 14px}
+h1{font-size:1.3rem;margin:0 0 2px;color:var(--pri)}
+.credit{font-size:.72rem;color:var(--mut);direction:ltr;text-align:right;margin:0 0 12px}
+.disc{font-size:.72rem;line-height:1.7;color:var(--mut);margin:18px 0 0;text-align:center}
+.grid{display:grid;gap:14px;align-items:start}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr}.prev{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:0 0 12px;min-width:0}
+h2{font-size:.95rem;margin:0 0 8px;color:var(--mut);font-weight:600}
+details.card{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-tx)}
+details summary{cursor:pointer;font-weight:700}
+details ul{margin:8px 0 0;padding-inline-start:20px}
+label.f{display:block;font-size:.85rem;color:var(--mut);margin-bottom:2px}
+input[type=text],textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;direction:rtl;text-align:right}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--pri);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:block;padding:9px 14px;border:1px solid var(--bd);border-radius:999px;background:var(--bg);font-size:.95rem}
+.chip input:checked+span{background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:700}
+.sub{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd)}
+.sub.show{display:block}
+textarea{min-height:200px;resize:none;line-height:1.9;unicode-bidi:plaintext}
+textarea[readonly]{background:var(--soft);border-color:transparent}
+.box{display:none;margin:0 0 10px;padding:9px 12px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn-tx);font-size:.9rem}
 .box.show{display:block}
 .box ul{margin:4px 0 0;padding-inline-start:20px}
-.box button{margin-top:6px;padding:6px 12px;font-size:.85rem}
+button{padding:11px 18px;border:0;border-radius:8px;background:var(--pri);color:var(--on);font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.sec{background:transparent;color:var(--tx);border:1px solid var(--bd);font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ok{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:9px 10px;border:1px dashed var(--warn-bd);border-radius:8px;font-size:.9rem;cursor:pointer}
+.ok input{margin-top:.45em;accent-color:var(--pri)}
+.hint{font-size:.85rem;color:var(--mut);min-height:1.4em}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar div{max-width:1000px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .main{flex:1}
+#msg{font-size:.85rem;color:var(--pri);min-width:6em}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
 <h1>أداة الرد على خطابات الجهات الأمنية</h1>
-<div class="sub">Vibe-coded by Ziyad Almalki</div>
-</header>
-
-<div class="card notes">
-<h2>ملاحظات عامة</h2>
-<ul>
+<div class="credit">Humble project that was vibe-coded by Ziyad Almalki</div>
+<details class="card"><summary>ملاحظات عامة (اقرأها قبل الكتابة)</summary><ul>
 <li>يتم إبلاغ الأخصائي المناوب بطبيعة المعاملة والخطاب خاصة إن كان المريض بحاجة للتنويم.</li>
 <li>يمنع كتابة أي تشخيص بالتقرير، فقط وصف لحالة المريض بالوقت الراهن.</li>
 <li>يمنع كتابة التقرير في حال عدم وجود التقرير بالنظام في خانة Attached Files.</li>
 <li>يرجى قراءة التقرير جيداً وقراءة العناصر المطلوبة منه بدقة لكي يتم الرد بشكل محدد.</li>
-</ul>
-</div>
-
+</ul></details>
+<div class="grid">
+<form id="form" onsubmit="return false" autocomplete="off"></form>
+<section class="prev">
 <div class="card">
-<div class="row">
-<div><label class="f" for="name">اسم المريض</label><input type="text" id="name" dir="rtl" placeholder="اسم المريض" autocomplete="off"></div>
-<div><label class="f" for="num">رقم التقرير</label><input type="text" id="num" dir="rtl" placeholder="رقم التقرير" autocomplete="off"></div>
-</div>
-<div class="inline" role="radiogroup" aria-label="الجنس">
-<label class="opt"><input type="radio" name="g" value="m" checked><span>مريض (ذكر)</span></label>
-<label class="opt"><input type="radio" name="g" value="f"><span>مريضة (أنثى)</span></label>
-</div>
-</div>
-
-<fieldset class="card">
-<legend>الملف السابق</legend>
-<label class="opt"><input type="radio" name="file" value="has" checked><span>للمريض ملف سابق بالمستشفى</span></label>
-<label class="opt"><input type="radio" name="file" value="none"><span>ليس للمريض ملف سابق بالمستشفى</span></label>
-</fieldset>
-
-<fieldset class="card">
-<legend>المناظرة (الحالة الراهنة)</legend>
-<label class="opt"><input type="radio" name="state" value="calm" checked><span>هادئ ومتعاون ولا يظهر معه أعراض ذهانية أو سلوكيات مضطربة</span></label>
-<label class="opt"><input type="radio" name="state" value="uncoop"><span>يظهر على المريض أنه غير متعاون ولا يمكن تقييمه حالياً</span></label>
-<label class="opt"><input type="radio" name="state" value="agit"><span>مضطرب وتظهر عليه أعراض</span></label>
-<div class="sub-opts" id="symp">
-<label class="opt"><input type="checkbox" name="sym" value="أعراض ذهانية"><span>أعراض ذهانية</span></label>
-<label class="opt"><input type="checkbox" name="sym" value="سلوكيات هلاوسية"><span>سلوكيات هلاوسية</span></label>
-<label class="opt"><input type="checkbox" name="sym" value="سلوكيات عدوانية"><span>سلوكيات عدوانية</span></label>
-<label class="opt"><input type="checkbox" name="sym" value="ضلالات"><span>ضلالات</span></label>
-<label class="opt"><input type="checkbox" name="sym" value="شكوك"><span>شكوك</span></label>
-</div>
-</fieldset>
-
-<fieldset class="card">
-<legend>الخطورة</legend>
-<label class="opt"><input type="radio" name="risk" value="no" checked><span>بالوقت الراهن لا يشكل المريض خطر على النفس أو الآخرين</span></label>
-<label class="opt"><input type="radio" name="risk" value="yes"><span>بالوقت الراهن يشكل المريض خطر على النفس أو الآخرين</span></label>
-</fieldset>
-
-<fieldset class="card">
-<legend>الإجراء</legend>
-<label class="opt"><input type="radio" name="proc" value="none" checked><span>لم يتم صرف أي أدوية للمريض</span></label>
-<label class="opt"><input type="radio" name="proc" value="med"><span>تم صرف العلاج اللازم مع ضرورة المتابعة بالعيادات الخارجية</span></label>
-<label class="opt"><input type="radio" name="proc" value="adm"><span>يحتاج للتنويم بالقسم الداخلي</span></label>
-<label class="opt"><input type="radio" name="proc" value="for"><span>يحتاج للتنويم بالقسم الجنائي</span></label>
-<hr style="border:0;border-top:1px solid var(--bd);margin:10px 0">
-<label class="opt"><input type="checkbox" id="family"><span>نحتاج لإحضار ذويه لاستكمال التقييم</span></label>
-</fieldset>
-
-<div class="card">
-<label class="opt"><input type="checkbox" id="travel"><span><b>السفر</b> (اختياري)</span></label>
-<div class="sub-opts" id="trv" role="radiogroup" aria-label="السفر">
-<label class="opt"><input type="radio" name="trv" value="ok" checked><span>المريض يتحمل السفر</span></label>
-<label class="opt"><input type="radio" name="trv" value="cond"><span>المريض يتحمل السفر بشرط ضرورة الاستمرار على العلاج الموصوف</span></label>
-<label class="opt"><input type="radio" name="trv" value="no"><span>المريض لا يتحمل السفر حالياً بسبب اضطرابه</span></label>
-</div>
-</div>
-
-<div class="card">
-<h3 style="margin:0 0 8px;font-size:1rem">التقرير</h3>
+<h2>نص التقرير</h2>
 <div class="box" id="warn" role="alert"><b>تنبيه: تعارض محتمل في الخيارات</b><ul id="warnList"></ul></div>
-<div class="box" id="edNote" role="status" style="margin:0 0 10px">تم تعديل النص يدوياً، لذلك لن تُطبَّق تغييرات الخيارات عليه.<br><button type="button" class="sec" id="regen">إعادة التوليد من الخيارات (يستبدل التعديل اليدوي)</button></div>
-<textarea id="out" dir="rtl" aria-label="نص التقرير"></textarea>
-<label class="opt confirm"><input type="checkbox" id="ok"><span>أؤكد أن التقرير موجود بالنظام في خانة Attached Files، وأنه لا يحتوي على أي تشخيص</span></label>
-<div class="hint" id="hint"></div>
-<div class="bar">
-<button type="button" id="copy" disabled>نسخ إلى الحافظة</button>
-<button type="button" class="sec" id="reset">مسح النموذج</button>
-<span class="msg" id="msg" role="status"></span>
+<div class="box" id="edNote" role="status">عُدّل النص يدوياً، ولن تُطبَّق عليه تغييرات الخيارات. <button type="button" class="sec" id="regen">إعادة التوليد من الخيارات</button></div>
+<textarea id="out" dir="rtl" lang="ar" readonly aria-label="نص التقرير"></textarea>
+<div class="row"><button type="button" class="sec" id="edit">تعديل النص يدوياً</button></div>
+<label class="ok"><input type="checkbox" id="ok"><span>أؤكد أن التقرير موجود بالنظام في خانة Attached Files، وأنه لا يحتوي على أي تشخيص</span></label>
 </div>
+</section>
 </div>
+<p class="disc">زياد غير مسؤول عن اي خطابات ناتجة عن استعمال هذه الاداة، الاداة مجرد مساعد لكتابة الخطابات ولاتغني بأي شكل من الاشكال عن التقييم الطبي وكتابة الخطاب المناسب لكل حالة</p>
 </div>
-
+<div class="bar"><div>
+<button type="button" class="main" id="copy" disabled>نسخ النص</button>
+<button type="button" class="sec" id="reset">مسح الكل</button>
+<span id="msg" role="status"></span>
+</div></div>
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
-var out=$('#out'),copyBtn=$('#copy'),ok=$('#ok'),msg=$('#msg'),hint=$('#hint');
-var PH='........';
-var edited=false;
+var PH='........',RLM='\u200F';
+var chips=function(n,t,o,d){return '<div class="chips">'+o.map(function(x,i){return '<label class="chip"><input type="'+t+'" name="'+n+'" value="'+x[0]+'"'+(i===d?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div>'};
+var sec=function(t,b,id){return '<div class="card"'+(id?' id="'+id+'"':'')+'><h2>'+t+'</h2>'+b+'</div>'};
+var SYM=['أعراض ذهانية','سلوكيات هلاوسية','سلوكيات عدوانية','ضلالات','شكوك'].map(function(s){return [s,s]});
+$('#form').innerHTML=
+'<div class="card"><div class="two"><div><label class="f" for="name">اسم المريض</label><input type="text" id="name" placeholder="الاسم الكامل" enterkeyhint="next"></div>'+
+'<div><label class="f" for="num">رقم التقرير</label><input type="text" id="num" placeholder="رقم التقرير" enterkeyhint="done"></div></div>'+
+'<div style="margin-top:12px">'+chips('g','radio',[['m','مريض (ذكر)'],['f','مريضة (أنثى)']],0)+'</div></div>'+
+sec('الملف السابق',chips('file','radio',[['has','له ملف سابق'],['none','ليس له ملف سابق']],0))+
+sec('المناظرة (الحالة الراهنة)',chips('state','radio',[['calm','هادئ ومتعاون'],['uncoop','غير متعاون ولا يمكن تقييمه'],['agit','مضطرب وتظهر عليه أعراض']],0)+'<div class="sub" id="symp">'+chips('sym','checkbox',SYM,-1)+'</div>')+
+sec('الخطورة',chips('risk','radio',[['no','لا يشكل خطراً على النفس أو الآخرين'],['yes','يشكل خطراً على النفس أو الآخرين']],0))+
+sec('الإجراء',chips('proc','radio',[['none','لم تُصرف أدوية'],['med','صرف علاج ومتابعة بالعيادات'],['adm','تنويم بالقسم الداخلي'],['for','تنويم بالقسم الجنائي']],0)+
+'<div style="margin-top:10px" class="chips"><label class="chip"><input type="checkbox" id="family"><span>إحضار الذوي لاستكمال التقييم</span></label></div>')+
+sec('السفر (اختياري)','<div class="chips"><label class="chip"><input type="checkbox" id="travel"><span>إضافة بند السفر</span></label></div><div class="sub" id="trv">'+chips('trv','radio',[['ok','يتحمل السفر'],['cond','يتحمل السفر بشرط العلاج'],['no','لا يتحمل السفر حالياً']],0)+'</div>');
+
+var out=$('#out'),copyBtn=$('#copy'),ok=$('#ok'),msg=$('#msg'),edited=false;
 var val=function(n){var e=document.querySelector('input[name='+n+']:checked');return e?e.value:''};
-function syms(){return [].slice.call(document.querySelectorAll('input[name=sym]:checked')).map(function(e){return e.value})}
+var syms=function(){return [].slice.call(document.querySelectorAll('input[name=sym]:checked')).map(function(e){return e.value})};
+var fit=function(){out.style.height='auto';out.style.height=Math.max(200,out.scrollHeight+4)+'px'};
 
 function build(){
-  var name=$('#name').value.trim()||PH;
-  var num=$('#num').value.trim()||PH;
-  var F=val('g')==='f';
-  var g=function(m,f){return F?f:m};
-  var L=[];
-  L.push(g('حضر المريض ','حضرت المريضة ')+name+' برفقة الجهات الأمنية للطوارئ للتقييم برقم تقرير '+num+'.');
-  L.push(val('file')==='has'
-    ?g('المريض له ملف سابق بالمستشفى.','المريضة لها ملف سابق بالمستشفى.')
-    :g('المريض ليس له ملف سابق بالمستشفى.','المريضة ليس لها ملف سابق بالمستشفى.'));
+  var name=$('#name').value.trim()||PH,num=$('#num').value.trim()||PH;
+  var F=val('g')==='f',g=function(m,f){return F?f:m},P=g('المريض','المريضة'),L=[];
+  L.push(g('حضر ','حضرت ')+P+' '+name+' إلى الطوارئ برفقة الجهات الأمنية للتقييم، بموجب التقرير رقم '+num+'.');
+  L.push(val('file')==='has'?P+' '+g('له','لها')+' ملف سابق بالمستشفى.':P+' ليس '+g('له','لها')+' ملف سابق بالمستشفى.');
   var st=val('state'),s;
-  if(st==='uncoop'){
-    s=g('بمناظرة المريض يظهر عليه أنه غير متعاون ولا يمكن تقييمه حالياً.','بمناظرة المريضة يظهر عليها أنها غير متعاونة ولا يمكن تقييمها حالياً.');
-  }else if(st==='calm'){
-    s=g('بمناظرة المريض تبين أنه هادئ ومتعاون ولا يظهر معه أعراض ذهانية أو سلوكيات مضطربة.','بمناظرة المريضة تبين أنها هادئة ومتعاونة ولا يظهر معها أعراض ذهانية أو سلوكيات مضطربة.');
-  }else{
-    var sy=syms();
-    var j=sy.length<2?sy.join(''):sy.length===2?sy[0]+' و'+sy[1]:sy.slice(0,-1).join('، ')+'، و'+sy[sy.length-1];
-    s=g('بمناظرة المريض تبين أنه مضطرب','بمناظرة المريضة تبين أنها مضطربة')+(sy.length?g(' وتظهر عليه ',' وتظهر عليها ')+j:'')+' بالوقت الراهن.';
+  if(st==='calm')s='بمناظرة '+P+' تبين أن'+g('ه','ها')+' '+g('هادئ ومتعاون','هادئة ومتعاونة')+'، ولا تظهر '+g('عليه','عليها')+' أعراض ذهانية أو سلوكيات مضطربة.';
+  else if(st==='uncoop')s='بمناظرة '+P+' تبين أن'+g('ه','ها')+' '+g('غير متعاون','غير متعاونة')+'، ولا يمكن تقييم'+g('ه','ها')+' حالياً.';
+  else{
+    var a=syms(),j=a.length<2?a.join(''):a.length===2?a[0]+' و'+a[1]:a.slice(0,-1).join('، ')+'، و'+a[a.length-1];
+    s='بمناظرة '+P+' تبين أن'+g('ه مضطرب','ها مضطربة')+(a.length?'، وتظهر '+g('عليه ','عليها ')+j:'')+' بالوقت الراهن.';
   }
   L.push(s);
-  L.push(val('risk')==='yes'
-    ?g('بالوقت الراهن يشكل المريض خطر على النفس أو الآخرين.','بالوقت الراهن تشكل المريضة خطر على النفس أو الآخرين.')
-    :g('بالوقت الراهن لا يشكل المريض خطر على النفس أو الآخرين.','بالوقت الراهن لا تشكل المريضة خطر على النفس أو الآخرين.'));
-  var P={
-    none:g('لم يتم صرف أي أدوية للمريض.','لم يتم صرف أي أدوية للمريضة.'),
-    med:'تم صرف العلاج اللازم مع ضرورة المتابعة بالعيادات الخارجية.',
-    adm:g('يحتاج للتنويم بالقسم الداخلي.','تحتاج للتنويم بالقسم الداخلي.'),
-    'for':g('يحتاج للتنويم بالقسم الجنائي.','تحتاج للتنويم بالقسم الجنائي.')
-  };
-  L.push('الإجراء: '+P[val('proc')]);
-  if($('#family').checked)L.push(g('نحتاج لإحضار ذويه لاستكمال التقييم.','نحتاج لإحضار ذويها لاستكمال التقييم.'));
-  if($('#travel').checked){
-    var T={
-      ok:g('المريض يتحمل السفر.','المريضة تتحمل السفر.'),
-      cond:g('المريض يتحمل السفر بشرط ضرورة الاستمرار على العلاج الموصوف.','المريضة تتحمل السفر بشرط ضرورة الاستمرار على العلاج الموصوف.'),
-      no:g('المريض لا يتحمل السفر حالياً بسبب اضطرابه.','المريضة لا تتحمل السفر حالياً بسبب اضطرابها.')
-    };
-    L.push(T[val('trv')]);
-  }
+  L.push(val('risk')==='yes'?'بالوقت الراهن '+g('يشكل','تشكل')+' '+P+' خطراً على النفس أو الآخرين.':'بالوقت الراهن لا '+g('يشكل','تشكل')+' '+P+' خطراً على النفس أو الآخرين.');
+  var pr=val('proc');
+  L.push('الإجراء: '+{none:'لم يتم صرف أي أدوية لل'+g('مريض','مريضة')+'.',med:'تم صرف العلاج اللازم، مع ضرورة المتابعة بالعيادات الخارجية.',adm:g('يحتاج','تحتاج')+' للتنويم بالقسم الداخلي.','for':g('يحتاج','تحتاج')+' للتنويم بالقسم الجنائي.'}[pr]);
+  if($('#family').checked)L.push('نحتاج لإحضار '+g('ذويه','ذويها')+' لاستكمال التقييم.');
+  if($('#travel').checked)L.push({ok:P+' '+g('يتحمل','تتحمل')+' السفر.',cond:P+' '+g('يتحمل','تتحمل')+' السفر بشرط ضرورة الاستمرار على العلاج الموصوف.',no:P+' لا '+g('يتحمل','تتحمل')+' السفر حالياً بسبب '+g('اضطرابه','اضطرابها')+'.'}[val('trv')]);
   return L.join('\n');
 }
 
 function warnings(){
-  var st=val('state'),rk=val('risk'),pr=val('proc'),W=[];
-  var inpatient=pr==='adm'||pr==='for';
-  if(st==='calm'&&rk==='yes')W.push('"هادئ ومتعاون" مع "يشكل خطراً على النفس أو الآخرين".');
-  if(st==='calm'&&inpatient)W.push('"هادئ ومتعاون" مع الحاجة للتنويم.');
-  if(st==='agit'&&pr==='none')W.push('"مضطرب وتظهر عليه أعراض" مع "لم يتم صرف أي أدوية".');
+  var st=val('state'),rk=val('risk'),pr=val('proc'),W=[],inp=pr==='adm'||pr==='for';
+  if(st==='calm'&&rk==='yes')W.push('"هادئ ومتعاون" مع "يشكل خطراً".');
+  if(st==='calm'&&inp)W.push('"هادئ ومتعاون" مع الحاجة للتنويم.');
+  if(st==='agit'&&pr==='none')W.push('"مضطرب" مع "لم تُصرف أدوية".');
   if(st==='agit'&&!syms().length)W.push('اخترت "مضطرب" دون تحديد أي عرض.');
-  if(rk==='yes'&&!inpatient)W.push('"يشكل خطراً" دون تنويم.');
-  if($('#travel').checked&&val('trv')!=='no'&&(st==='agit'||rk==='yes'||inpatient))W.push('"يتحمل السفر" مع اضطراب أو خطورة أو حاجة للتنويم.');
+  if(rk==='yes'&&!inp)W.push('"يشكل خطراً" دون تنويم.');
+  if($('#travel').checked&&val('trv')!=='no'&&(st==='agit'||rk==='yes'||inp))W.push('"يتحمل السفر" مع اضطراب أو خطورة أو حاجة للتنويم.');
   return W;
 }
 
-function showWarnings(){
+function upd(){
   var W=warnings(),ul=$('#warnList');
   ul.innerHTML='';
   W.forEach(function(w){var li=document.createElement('li');li.textContent=w;ul.appendChild(li)});
   $('#warn').classList.toggle('show',W.length>0);
-}
-
-function upd(){
-  var name=$('#name').value.trim(),num=$('#num').value.trim();
-  var txt=out.value;
-  var missing=!name||!num||txt.indexOf(PH)!==-1;
-  hint.textContent=missing?'أدخل اسم المريض ورقم التقرير قبل النسخ.':'';
-  copyBtn.disabled=!ok.checked||!txt.trim()||missing;
-}
-
-function regen(){
-  out.value=build();
-  edited=false;
-  $('#edNote').classList.remove('show');
+  var miss=!$('#name').value.trim()||!$('#num').value.trim()||out.value.indexOf(PH)!==-1;
+  copyBtn.disabled=!ok.checked||!out.value.trim()||miss;
+  if(!msg.dataset.keep)msg.textContent=miss?'أدخل الاسم ورقم التقرير':(ok.checked?'':'أكّد الشرط قبل النسخ');
+  fit();
 }
 
 function onForm(){
   $('#symp').classList.toggle('show',val('state')==='agit');
   $('#trv').classList.toggle('show',$('#travel').checked);
-  if(edited){$('#edNote').classList.add('show')}else{out.value=build()}
-  ok.checked=false;
-  msg.textContent='';
-  showWarnings();
+  if(edited)$('#edNote').classList.add('show');else out.value=build();
+  ok.checked=false;delete msg.dataset.keep;
   upd();
 }
+function lock(){out.readOnly=true;edited=false;$('#edNote').classList.remove('show');$('#edit').hidden=false}
 
-document.querySelectorAll('input').forEach(function(e){
-  if(e===ok)return;
-  e.addEventListener(e.type==='text'?'input':'change',onForm);
-});
-ok.addEventListener('change',function(){msg.textContent='';upd()});
-
-out.addEventListener('input',function(){
-  edited=true;
-  $('#edNote').classList.add('show');
-  ok.checked=false;
-  msg.textContent='';
-  upd();
-});
-
-$('#regen').addEventListener('click',function(){
-  if(confirm('سيتم استبدال التعديلات اليدوية بالنص المولّد من الخيارات. هل تريد المتابعة؟')){
-    regen();ok.checked=false;msg.textContent='';upd();
-  }
-});
+$('#form').addEventListener('input',onForm);
+$('#form').addEventListener('change',onForm);
+ok.addEventListener('change',function(){delete msg.dataset.keep;upd()});
+$('#edit').addEventListener('click',function(){out.readOnly=false;out.focus();this.hidden=true});
+out.addEventListener('input',function(){edited=true;$('#edNote').classList.add('show');ok.checked=false;delete msg.dataset.keep;upd()});
+$('#regen').addEventListener('click',function(){lock();out.value=build();ok.checked=false;upd()});
 
 copyBtn.addEventListener('click',function(){
-  var t=out.value;
-  function done(){msg.textContent='تم النسخ ✓'}
-  function fail(){msg.textContent='تعذر النسخ، انسخ النص يدوياً'}
+  var t=out.value.split('\n').map(function(l){return l?RLM+l.replace(/^\u200F+/,''):l}).join('\n');
+  function done(){msg.dataset.keep=1;msg.textContent='تم النسخ ✓'}
+  function fail(){msg.dataset.keep=1;msg.textContent='تعذر النسخ، انسخ يدوياً'}
   function fallback(){
-    out.focus();out.select();
-    try{out.setSelectionRange(0,out.value.length)}catch(e){}
-    var r=false;
-    try{r=document.execCommand('copy')}catch(e){}
-    if(r)done();else fail();
+    var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);
+    ta.focus();ta.select();var r=false;try{r=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);r?done():fail();
   }
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback)}else fallback();
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fallback);else fallback();
 });
 
+var rs=false;
 $('#reset').addEventListener('click',function(){
+  var b=this;
+  if(!rs){rs=true;b.textContent='اضغط مجدداً للتأكيد';setTimeout(function(){rs=false;b.textContent='مسح الكل'},3000);return}
+  rs=false;b.textContent='مسح الكل';
   document.querySelectorAll('input[type=text]').forEach(function(e){e.value=''});
-  document.querySelectorAll('input[type=checkbox]').forEach(function(e){e.checked=false});
-  document.querySelectorAll('input[type=radio]').forEach(function(e){e.checked=e.defaultChecked});
-  edited=false;
-  $('#edNote').classList.remove('show');
-  onForm();
+  document.querySelectorAll('#form input[type=checkbox]').forEach(function(e){e.checked=false});
+  document.querySelectorAll('#form input[type=radio]').forEach(function(e){e.checked=e.defaultChecked});
+  lock();onForm();window.scrollTo(0,0);
 });
 
 onForm();
